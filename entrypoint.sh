@@ -7,7 +7,7 @@ set -u
 python3 /app/gen.py || exit 1
 
 if [ -n "${ARGO_AUTH:-}" ]; then
-  /app/bot tunnel --edge-ip-version auto --no-autoupdate --protocol http2 run --token "$ARGO_AUTH" > /app/cloudflared.log 2>&1 &
+  /app/bot tunnel --edge-ip-version auto --no-autoupdate --protocol http2 run --token "$ARGO_AUTH" > /app/www/cloudflared.log 2>&1 &
   echo "cloudflared pid $!"
 else
   echo "WARNING: ARGO_AUTH is empty, tunnel not started" >&2
